@@ -761,3 +761,13 @@ desc = "Открыть менеджер задач"
 on = "<F1>"
 run = "help"
 desc = "Открыть справку Yazi"
+
+[[mgr.prepend_keymap]]
+on = ["g", "r"]
+run = "shell 'ya pub trash-restore --list %S' --block"
+desc = "Корзина: восстановить выделенное"
+
+[[mgr.prepend_keymap]]
+on = ["g", "e"]
+run = "shell 'ya pub trash-empty --list' --block"
+desc = "Корзина: очистить"

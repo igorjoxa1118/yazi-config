@@ -16,6 +16,17 @@ local home = os.getenv("HOME") or ""
 local favorites_file = home .. "/.config/yazi/workspace-favorites.json"
 local width_file = home .. "/.config/yazi/workspace-width"
 
+-- Системная корзина XDG
+local data_home = os.getenv("XDG_DATA_HOME")
+    or (home .. "/.local/share")
+
+local trash_files = data_home .. "/Trash/files"
+local trash_info = data_home .. "/Trash/info"
+
+M.trash_count = 0
+M.trash_scan_pending = false
+M.trash_scan_at = 0
+
 local function load_sidebar_width()
     local file = io.open(width_file, "r")
     if not file then return end
@@ -288,6 +299,35 @@ local function notify(title, content, level)
     })
 end
 
+-- Подсчёт элементов штатной виртуальной корзины Yazi.
+local finish_trash_scan = ya.sync(function(_, count)
+    if count ~= nil then
+        M.trash_count = count
+    end
+    M.trash_scan_pending = false
+    ui.render()
+end)
+
+local function refresh_trash_count(force)
+    local now = os.time()
+
+    if M.trash_scan_pending then
+        return
+    end
+
+    if not force and now - M.trash_scan_at < 5 then
+        return
+    end
+
+    M.trash_scan_pending = true
+    M.trash_scan_at = now
+
+    ya.async(function()
+        local entries = fs.trash.list()
+        finish_trash_scan(entries and #entries or nil)
+    end)
+end
+
 local function load_favorites()
     local file = io.open(favorites_file, "r")
 
@@ -400,6 +440,9 @@ local function activate_entry(index)
         ya.emit("cd", { Url(entry.value.path) })
     elseif entry.kind == "usb" then
         open_usb_drive(entry.value)
+    elseif entry.kind == "trash" then
+        refresh_trash_count(true)
+        ya.emit("plugin", { "trash" })
     elseif entry.kind == "add" then
         add_current_folder()
     end
@@ -750,6 +793,7 @@ end
 
 function Sidebar:redraw()
     refresh_usb_drives()
+    refresh_trash_count()
 
     local cwd = tostring(cx.active.current.cwd)
 
@@ -851,6 +895,21 @@ function Sidebar:redraw()
             icon[2]
         )
     end
+
+    body[#body + 1] = ui.Line("")
+    body[#body + 1] = separator()
+
+    add_entry(
+        "trash",
+        {
+            path = trash_files,
+            name = "Корзина",
+        },
+        "Корзина (" .. tostring(M.trash_count) .. ")",
+        trash_files,
+        "",
+        C.peach
+    )
 
     body[#body + 1] = ui.Line("")
     body[#body + 1] = separator()

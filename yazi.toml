@@ -61,6 +61,11 @@ torrent = [
     { run = 'pikaur-torrent %s', orphan = true, desc = "PikaTorrent" },
 ]
 
+trash = [
+    { run = "ya pub trash-restore --list %S", desc = "Восстановить выбранные файлы" },
+    { run = "ya pub trash-empty --list %S", desc = "Очистить корзину" },
+]
+
 [open]
 prepend_rules = [
     { mime = "text/*", use = "edit" },
@@ -76,6 +81,7 @@ prepend_rules = [
     { mime = "application/x-bzip2", use = "archive" },
     { mime = "application/x-xz", use = "archive" },
     { mime = "application/zstd", use = "archive" },
+    { mime = "trash/**", use = [ "open", "trash" ] },
     { mime = "inode/directory", use = "file" },
     { mime = "x-scheme-handler/http", use = "browser" },
     { mime = "x-scheme-handler/https", use = "browser" },
