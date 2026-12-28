@@ -769,5 +769,5 @@ desc = "Корзина: восстановить выделенное"
 
 [[mgr.prepend_keymap]]
 on = ["g", "e"]
-run = "shell 'ya pub trash-empty --list' --block"
+run = "shell 'ya pub trash-empty --list %S' --block"
 desc = "Корзина: очистить"
