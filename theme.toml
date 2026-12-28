@@ -1,0 +1,91 @@
+[flavor]
+dark = "catppuccin-mocha"
+
+[mgr]
+border_style = { fg = "#89b4fa" }
+
+[filetype]
+rules = [
+    { url = "*", is = "orphan", fg = "#f38ba8", bold = true },
+
+    # Программирование
+    { url = "*.{lua,py,rb,pl}", fg = "#89b4fa" },
+    { url = "*.{js,ts,jsx,tsx}", fg = "#f9e2af" },
+    { url = "*.{c,h,cpp,hpp,rs}", fg = "#fab387" },
+    { url = "*.{go,java,kt,swift}", fg = "#94e2d5" },
+    { url = "*.{sh,bash,zsh,fish}", fg = "#a6e3a1" },
+
+    # Конфигурации
+    { url = "*.{toml,yaml,yml,json,jsonc}", fg = "#cba6f7" },
+    { url = "*.{ini,cfg,conf,env}", fg = "#f9e2af" },
+    { url = "Dockerfile", fg = "#89dceb", bold = true },
+    { url = "Makefile", fg = "#fab387", bold = true },
+
+    # Документы
+    { url = "*.md", fg = "#89b4fa" },
+    { url = "*.pdf", fg = "#f38ba8" },
+    { url = "*.{doc,docx,odt}", fg = "#89dceb" },
+    { url = "*.{xls,xlsx,csv}", fg = "#a6e3a1" },
+    { url = "*.{ppt,pptx}", fg = "#fab387" },
+
+    # Изображения
+    { url = "*.{png,apng}", fg = "#f5c2e7" },
+    { url = "*.{jpg,jpeg}", fg = "#fab387" },
+    { url = "*.{webp,avif}", fg = "#94e2d5" },
+    { url = "*.{gif,bmp,ico}", fg = "#cba6f7" },
+    { url = "*.{svg,heic,heif}", fg = "#f9e2af" },
+
+    # Видео
+    { url = "*.{mp4,m4v}", fg = "#cba6f7" },
+    { url = "*.{mkv,webm}", fg = "#89dceb" },
+    { url = "*.{avi,mov,wmv}", fg = "#fab387" },
+    { url = "*.{flv,mpeg,mpg}", fg = "#f38ba8" },
+
+    # Аудио
+    { url = "*.{mp3,flac}", fg = "#94e2d5" },
+    { url = "*.{wav,aiff}", fg = "#a6e3a1" },
+    { url = "*.{ogg,opus}", fg = "#cba6f7" },
+    { url = "*.{m4a,aac,wma}", fg = "#f9e2af" },
+
+    # Архивы
+    { url = "*.{zip,7z,rar}", fg = "#fab387" },
+    { url = "*.{tar,gz,bz2,xz,zst,tgz}", fg = "#f9e2af" },
+    { url = "*.iso", fg = "#f38ba8", bold = true },
+    { url = "*.{img,bin,cue}", fg = "#cba6f7" },
+
+    # Исполняемые файлы — в самом конце
+    { url = "*", is = "exec", fg = "#a6e3a1", bold = true },
+]
+
+[icon]
+dirs = [
+    { name = ".config", text = "", fg = "#f5c2e7" },
+    { name = ".git", text = "", fg = "#89b4fa" },
+    { name = ".github", text = "", fg = "#89b4fa" },
+    { name = ".npm", text = "", fg = "#89b4fa" },
+    { name = "Desktop", text = "", fg = "#89b4fa" },
+    { name = "Development", text = "", fg = "#89b4fa" },
+    { name = "Documents", text = "", fg = "#89b4fa" },
+    { name = "Downloads", text = "", fg = "#89b4fa" },
+    { name = "Library", text = "", fg = "#89b4fa" },
+    { name = "Movies", text = "", fg = "#89b4fa" },
+    { name = "Music", text = "", fg = "#89b4fa" },
+    { name = "Pictures", text = "", fg = "#89b4fa" },
+    { name = "Public", text = "", fg = "#89b4fa" },
+    { name = "Videos", text = "", fg = "#89b4fa" },
+]
+
+conds = [
+    { if = "orphan", text = "", fg = "#cdd6f4" },
+    { if = "link", text = "", fg = "#7f849c" },
+    { if = "block", text = "", fg = "#f2cdcd" },
+    { if = "char", text = "", fg = "#f2cdcd" },
+    { if = "fifo", text = "", fg = "#f2cdcd" },
+    { if = "sock", text = "", fg = "#f2cdcd" },
+    { if = "sticky", text = "", fg = "#f2cdcd" },
+    { if = "dummy", text = "", fg = "#f38ba8" },
+    { if = "dir & hovered", text = "", fg = "#89b4fa" },
+    { if = "dir", text = "", fg = "#89b4fa" },
+    { if = "exec", text = "", fg = "#a6e3a1" },
+    { if = "!dir", text = "", fg = "#cdd6f4" },
+]

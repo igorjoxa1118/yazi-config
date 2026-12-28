@@ -1,0 +1,763 @@
+# ==========================================
+# YAZI KEYMAP
+# ==========================================
+
+# Esc — снять выделение и отменить действие
+[[mgr.prepend_keymap]]
+on = "<Esc>"
+run = ["unyank", "escape"]
+desc = "Снять выделение и отменить действие"
+
+# ==========================================
+# НАВИГАЦИЯ И ОТКРЫТИЕ
+# ==========================================
+
+[[mgr.prepend_keymap]]
+on = "<Up>"
+run = "plugin workspace up"
+desc = "Workspace: вверх"
+
+[[mgr.prepend_keymap]]
+on = "<Down>"
+run = "plugin workspace down"
+desc = "Workspace: вниз"
+
+[[mgr.prepend_keymap]]
+on = "<A-Left>"
+run = "plugin workspace narrow"
+desc = "Workspace: уменьшить ширину"
+
+[[mgr.prepend_keymap]]
+on = "<A-Right>"
+run = "plugin workspace widen"
+desc = "Workspace: увеличить ширину"
+
+[[mgr.prepend_keymap]]
+on = "<Right>"
+run = "plugin workspace enter"
+desc = "Workspace: открыть выбранный элемент"
+
+[[mgr.prepend_keymap]]
+on = "<Enter>"
+run = "plugin workspace enter"
+desc = "Workspace: открыть выбранный элемент"
+
+[[mgr.prepend_keymap]]
+on = "<Delete>"
+run = "plugin workspace remove"
+desc = "Workspace: удалить из избранного"
+
+[[mgr.prepend_keymap]]
+on = "e"
+run = "plugin open-with-menu"
+desc = "Открыть файл с помощью..."
+
+[[mgr.prepend_keymap]]
+on = "<S-o>"
+run = "plugin smart-open"
+desc = "Умное открытие по типу файла"
+
+# ==========================================
+# ПОИСК И КОМАНДЫ
+# ==========================================
+
+[[mgr.prepend_keymap]]
+on = "s"
+run = "plugin searchjump"
+desc = "Поиск по именам файлов"
+
+[[mgr.prepend_keymap]]
+on = "P"
+run = "plugin command-palette"
+desc = "Палитра команд"
+
+[[mgr.prepend_keymap]]
+on = "<C-Space>"
+run = "help"
+desc = "Справка Yazi"
+
+# ==========================================
+# СОЗДАНИЕ ФАЙЛОВ И АРХИВОВ
+# ==========================================
+
+[[mgr.prepend_keymap]]
+on = "n"
+run = "create"
+desc = "Создать файл или папку"
+
+[[mgr.prepend_keymap]]
+on = "<C-a>"
+run = "plugin ouch"
+desc = "Создать архив через Ouch"
+
+# ==========================================
+# КОПИРОВАНИЕ И ВСТАВКА
+# ==========================================
+
+[[mgr.prepend_keymap]]
+on = "<A-c>"
+run = "yank"
+desc = "Копировать выбранные файлы"
+
+[[mgr.prepend_keymap]]
+on = "<A-v>"
+run = "plugin smart-paste"
+desc = "Вставить в каталог под курсором"
+
+# ==========================================
+# СИСТЕМНЫЕ ДЕЙСТВИЯ
+# ==========================================
+
+[[mgr.prepend_keymap]]
+on = "!"
+run = 'shell "$SHELL" --block'
+desc = "Открыть терминал в текущем каталоге"
+
+[[mgr.prepend_keymap]]
+on = "<A-Enter>"
+run = 'shell --orphan -- dex %h'
+desc = "Запустить файл рабочего стола"
+
+[[mgr.prepend_keymap]]
+on = "<A-s>"
+run = 'shell --confirm "s-img"'
+desc = "Просмотр изображений через Rofi"
+
+[[mgr.prepend_keymap]]
+on = "<A-r>"
+run = "plugin sshfs -- menu"
+desc = "Управление SSH-подключениями"
+
+# ==========================================
+# ВКЛАДКИ
+# ==========================================
+
+[[mgr.prepend_keymap]]
+on = "0"
+run = "close"
+desc = "Закрыть текущую вкладку"
+
+[[mgr.prepend_keymap]]
+on = ["t", "t"]
+run = "plugin smart-tab"
+desc = "Открыть каталог в новой вкладке"
+
+[[mgr.prepend_keymap]]
+on = "H"
+run = "tab_switch -1 --relative"
+desc = "Предыдущая вкладка"
+
+[[mgr.prepend_keymap]]
+on = "L"
+run = "tab_switch 1 --relative"
+desc = "Следующая вкладка"
+
+[[mgr.prepend_keymap]]
+on = "<"
+run = "tab_swap -1"
+desc = "Переместить вкладку влево"
+
+[[mgr.prepend_keymap]]
+on = ">"
+run = "tab_swap 1"
+desc = "Переместить вкладку вправо"
+
+# ==========================================
+# TASKS
+# ==========================================
+
+[[mgr.prepend_keymap]]
+on = "~"
+run = "tasks:show"
+desc = "Показать задачи"
+
+# ==========================================
+# ДВЕ ПАНЕЛИ — BIFOLD
+# ==========================================
+
+[[mgr.prepend_keymap]]
+on = "\\"
+run = "plugin bifold bf_toggle"
+desc = "Включить или выключить две панели"
+
+[[mgr.prepend_keymap]]
+on = "<Tab>"
+run = "plugin bifold bf_switch_tab"
+desc = "Переключить активную панель"
+
+[[mgr.prepend_keymap]]
+on = "<F5>"
+run = ["escape --visual", "plugin bifold bf_copy"]
+desc = "Копировать в другую панель"
+
+[[mgr.prepend_keymap]]
+on = "<F6>"
+run = ["escape --visual", "plugin bifold bf_move"]
+desc = "Переместить в другую панель"
+
+[[mgr.prepend_keymap]]
+on = "F"
+run = "plugin bifold bf_flip"
+desc = "Поменять панели местами"
+
+[[mgr.prepend_keymap]]
+on = "<C-Left>"
+run = "plugin bifold bf_resize -5"
+desc = "Уменьшить ширину панели"
+
+[[mgr.prepend_keymap]]
+on = "<C-Right>"
+run = "plugin bifold bf_resize 5"
+desc = "Увеличить ширину панели"
+
+# ==========================================
+# SPOT — ИНФОРМАЦИЯ О ФАЙЛЕ
+# ==========================================
+
+[[mgr.prepend_keymap]]
+on = "`"
+run = "spot"
+desc = "Информация о файле (Spot)"
+
+# ==========================================
+# SMART PASTE
+# ==========================================
+
+[[mgr.prepend_keymap]]
+on = "p"
+run = "plugin smart-paste"
+desc = "Умная вставка в каталог под курсором"
+
+# ==========================================
+# SMART SWITCH — БЫСТРЫЕ ВКЛАДКИ
+# ==========================================
+
+[[mgr.prepend_keymap]]
+on = "1"
+run = "plugin smart-switch 0"
+desc = "Переключиться на вкладку 1"
+
+[[mgr.prepend_keymap]]
+on = "2"
+run = "plugin smart-switch 1"
+desc = "Переключиться на вкладку 2"
+
+[[mgr.prepend_keymap]]
+on = "3"
+run = "plugin smart-switch 2"
+desc = "Переключиться на вкладку 3"
+
+[[mgr.prepend_keymap]]
+on = "4"
+run = "plugin smart-switch 3"
+desc = "Переключиться на вкладку 4"
+
+[[mgr.prepend_keymap]]
+on = "5"
+run = "plugin smart-switch 4"
+desc = "Переключиться на вкладку 5"
+
+[[mgr.prepend_keymap]]
+on = "6"
+run = "plugin smart-switch 5"
+desc = "Переключиться на вкладку 6"
+
+[[mgr.prepend_keymap]]
+on = "7"
+run = "plugin smart-switch 6"
+desc = "Переключиться на вкладку 7"
+
+[[mgr.prepend_keymap]]
+on = "8"
+run = "plugin smart-switch 7"
+desc = "Переключиться на вкладку 8"
+
+[[mgr.prepend_keymap]]
+on = "9"
+run = "plugin smart-switch 8"
+desc = "Переключиться на вкладку 9"
+
+# ==========================================
+# PARENT ARROW
+# ==========================================
+
+[[mgr.prepend_keymap]]
+on = "K"
+run = "plugin parent-arrow -1"
+desc = "Предыдущая папка родителя"
+
+[[mgr.prepend_keymap]]
+on = "J"
+run = "plugin parent-arrow 1"
+desc = "Следующая папка родителя"
+
+[[mgr.prepend_keymap]]
+on = ";"
+run = "plugin bunny"
+desc = "Открыть Bunny — закладки"
+
+[[mgr.prepend_keymap]]
+on = "E"
+run = "plugin workspace eject"
+desc = "Workspace: безопасно извлечь USB"
+
+# ==========================================
+# РУСИФИКАЦИЯ СТАНДАРТНОЙ СПРАВКИ YAZI
+# ==========================================
+
+# Выход и управление
+[[mgr.prepend_keymap]]
+on = "<C-[>"
+run = "escape"
+desc = "Выйти из визуального режима, снять выделение или отменить поиск"
+
+[[mgr.prepend_keymap]]
+on = "q"
+run = "quit"
+desc = "Выйти из Yazi"
+
+[[mgr.prepend_keymap]]
+on = "Q"
+run = "quit --no-cwd-file"
+desc = "Выйти без сохранения текущего каталога"
+
+[[mgr.prepend_keymap]]
+on = "<C-c>"
+run = "close"
+desc = "Закрыть вкладку или выйти, если она последняя"
+
+[[mgr.prepend_keymap]]
+on = "<C-z>"
+run = "suspend"
+desc = "Приостановить работу Yazi"
+
+# Перемещение по списку
+[[mgr.prepend_keymap]]
+on = "k"
+run = "arrow prev"
+desc = "Перейти к предыдущему файлу"
+
+[[mgr.prepend_keymap]]
+on = "j"
+run = "arrow next"
+desc = "Перейти к следующему файлу"
+
+[[mgr.prepend_keymap]]
+on = ["g", "g"]
+run = "arrow top"
+desc = "Перейти к первому файлу"
+
+[[mgr.prepend_keymap]]
+on = "G"
+run = "arrow bot"
+desc = "Перейти к последнему файлу"
+
+[[mgr.prepend_keymap]]
+on = "<Home>"
+run = "arrow top"
+desc = "Перейти к первому файлу"
+
+[[mgr.prepend_keymap]]
+on = "<End>"
+run = "arrow bot"
+desc = "Перейти к последнему файлу"
+
+[[mgr.prepend_keymap]]
+on = "<C-u>"
+run = "arrow -50%"
+desc = "Переместиться вверх на половину страницы"
+
+[[mgr.prepend_keymap]]
+on = "<C-d>"
+run = "arrow 50%"
+desc = "Переместиться вниз на половину страницы"
+
+[[mgr.prepend_keymap]]
+on = "<C-b>"
+run = "arrow -100%"
+desc = "Переместиться вверх на одну страницу"
+
+[[mgr.prepend_keymap]]
+on = "<C-f>"
+run = "arrow 100%"
+desc = "Переместиться вниз на одну страницу"
+
+[[mgr.prepend_keymap]]
+on = "<S-PageUp>"
+run = "arrow -50%"
+desc = "Переместиться вверх на половину страницы"
+
+[[mgr.prepend_keymap]]
+on = "<S-PageDown>"
+run = "arrow 50%"
+desc = "Переместиться вниз на половину страницы"
+
+[[mgr.prepend_keymap]]
+on = "<PageUp>"
+run = "arrow -100%"
+desc = "Переместиться вверх на одну страницу"
+
+[[mgr.prepend_keymap]]
+on = "<PageDown>"
+run = "arrow 100%"
+desc = "Переместиться вниз на одну страницу"
+
+# Навигация по каталогам
+[[mgr.prepend_keymap]]
+on = "h"
+run = "leave"
+desc = "Вернуться в родительский каталог"
+
+[[mgr.prepend_keymap]]
+on = "l"
+run = "enter"
+desc = "Открыть дочерний каталог"
+
+[[mgr.prepend_keymap]]
+on = "<Left>"
+run = "leave"
+desc = "Вернуться в родительский каталог"
+
+# Выделение
+[[mgr.prepend_keymap]]
+on = "<Space>"
+run = ["toggle", "arrow 1"]
+desc = "Выделить или снять выделение с текущего файла"
+
+[[mgr.prepend_keymap]]
+on = "<C-r>"
+run = "toggle_all"
+desc = "Инвертировать выделение всех файлов"
+
+[[mgr.prepend_keymap]]
+on = "v"
+run = "visual_mode"
+desc = "Включить визуальный режим выделения"
+
+[[mgr.prepend_keymap]]
+on = "V"
+run = "visual_mode --unset"
+desc = "Включить визуальный режим без выделения"
+
+# Операции с файлами
+[[mgr.prepend_keymap]]
+on = "o"
+run = "open"
+desc = "Открыть выбранные файлы"
+
+[[mgr.prepend_keymap]]
+on = "O"
+run = "open --interactive"
+desc = "Выбрать приложение для открытия файлов"
+
+[[mgr.prepend_keymap]]
+on = "<S-Enter>"
+run = "open --interactive"
+desc = "Интерактивно выбрать приложение для открытия"
+
+[[mgr.prepend_keymap]]
+on = "y"
+run = "yank"
+desc = "Скопировать выбранные файлы"
+
+[[mgr.prepend_keymap]]
+on = "x"
+run = "yank --cut"
+desc = "Вырезать выбранные файлы"
+
+[[mgr.prepend_keymap]]
+on = "-"
+run = "link"
+desc = "Создать символические ссылки с абсолютными путями"
+
+[[mgr.prepend_keymap]]
+on = "_"
+run = "link --relative"
+desc = "Создать символические ссылки с относительными путями"
+
+[[mgr.prepend_keymap]]
+on = "<C-->"
+run = "hardlink"
+desc = "Создать жёсткие ссылки на скопированные файлы"
+
+[[mgr.prepend_keymap]]
+on = "Y"
+run = "unyank"
+desc = "Отменить режим копирования или перемещения"
+
+[[mgr.prepend_keymap]]
+on = "X"
+run = "unyank"
+desc = "Отменить режим копирования или перемещения"
+
+[[mgr.prepend_keymap]]
+on = "d"
+run = "remove"
+desc = "Переместить выбранные файлы в корзину"
+
+[[mgr.prepend_keymap]]
+on = "D"
+run = "remove --permanently"
+desc = "Безвозвратно удалить выбранные файлы"
+
+[[mgr.prepend_keymap]]
+on = "a"
+run = "create"
+desc = "Создать файл или каталог (для каталога добавьте /)"
+
+[[mgr.prepend_keymap]]
+on = "A"
+run = "bulk_create"
+desc = "Массовое создание файлов и каталогов"
+
+[[mgr.prepend_keymap]]
+on = "r"
+run = "rename --cursor=before_ext"
+desc = "Переименовать выбранный файл"
+
+[[mgr.prepend_keymap]]
+on = ":"
+run = "shell --block --interactive"
+desc = "Выполнить команду в терминале и дождаться завершения"
+
+[[mgr.prepend_keymap]]
+on = "."
+run = "hidden toggle"
+desc = "Показать или скрыть скрытые файлы"
+
+[[mgr.prepend_keymap]]
+on = "S"
+run = "search --via=rg"
+desc = "Искать текст внутри файлов через ripgrep"
+
+[[mgr.prepend_keymap]]
+on = "<C-s>"
+run = "escape --search"
+desc = "Отменить текущий поиск"
+
+[[mgr.prepend_keymap]]
+on = "z"
+run = "plugin fzf"
+desc = "Найти и открыть файл или каталог через fzf"
+
+[[mgr.prepend_keymap]]
+on = "Z"
+run = "plugin zoxide"
+desc = "Перейти к каталогу через zoxide"
+
+# Режим отображения информации
+[[mgr.prepend_keymap]]
+on = ["m", "s"]
+run = "linemode size"
+desc = "Показывать размер файлов"
+
+[[mgr.prepend_keymap]]
+on = ["m", "p"]
+run = "linemode permissions"
+desc = "Показывать права доступа"
+
+[[mgr.prepend_keymap]]
+on = ["m", "b"]
+run = "linemode btime"
+desc = "Показывать время создания"
+
+[[mgr.prepend_keymap]]
+on = ["m", "m"]
+run = "linemode mtime"
+desc = "Показывать время изменения"
+
+[[mgr.prepend_keymap]]
+on = ["m", "o"]
+run = "linemode owner"
+desc = "Показывать владельца файлов"
+
+[[mgr.prepend_keymap]]
+on = ["m", "n"]
+run = "linemode none"
+desc = "Отключить дополнительную информацию"
+
+# Копирование путей
+[[mgr.prepend_keymap]]
+on = ["c", "c"]
+run = "copy path"
+desc = "Скопировать полный путь к файлу"
+
+[[mgr.prepend_keymap]]
+on = ["c", "C"]
+run = "copy url"
+desc = "Скопировать URL файла"
+
+[[mgr.prepend_keymap]]
+on = ["c", "d"]
+run = "copy dirpath"
+desc = "Скопировать путь к каталогу"
+
+[[mgr.prepend_keymap]]
+on = ["c", "D"]
+run = "copy dirurl"
+desc = "Скопировать URL каталога"
+
+[[mgr.prepend_keymap]]
+on = ["c", "f"]
+run = "copy filename"
+desc = "Скопировать имя файла"
+
+[[mgr.prepend_keymap]]
+on = ["c", "n"]
+run = "copy name_without_ext"
+desc = "Скопировать имя файла без расширения"
+
+# Фильтрация и поиск
+[[mgr.prepend_keymap]]
+on = "f"
+run = "filter --smart"
+desc = "Фильтровать список файлов"
+
+[[mgr.prepend_keymap]]
+on = "/"
+run = "find --smart"
+desc = "Найти следующий подходящий файл"
+
+[[mgr.prepend_keymap]]
+on = "?"
+run = "find --previous --smart"
+desc = "Найти предыдущий подходящий файл"
+
+[[mgr.prepend_keymap]]
+on = "N"
+run = "find_arrow --previous"
+desc = "Перейти к предыдущему найденному файлу"
+
+# Сортировка
+[[mgr.prepend_keymap]]
+on = [",", "m"]
+run = ["sort mtime --reverse=no", "linemode mtime"]
+desc = "Сортировать по времени изменения: сначала старые"
+
+[[mgr.prepend_keymap]]
+on = [",", "M"]
+run = ["sort mtime --reverse=yes", "linemode mtime"]
+desc = "Сортировать по времени изменения: сначала новые"
+
+[[mgr.prepend_keymap]]
+on = [",", "b"]
+run = ["sort btime --reverse=no", "linemode btime"]
+desc = "Сортировать по времени создания: сначала старые"
+
+[[mgr.prepend_keymap]]
+on = [",", "B"]
+run = ["sort btime --reverse=yes", "linemode btime"]
+desc = "Сортировать по времени создания: сначала новые"
+
+[[mgr.prepend_keymap]]
+on = [",", "e"]
+run = "sort extension --reverse=no"
+desc = "Сортировать по расширению"
+
+[[mgr.prepend_keymap]]
+on = [",", "E"]
+run = "sort extension --reverse=yes"
+desc = "Сортировать по расширению в обратном порядке"
+
+[[mgr.prepend_keymap]]
+on = [",", "a"]
+run = "sort alphabetical --reverse=no"
+desc = "Сортировать по алфавиту"
+
+[[mgr.prepend_keymap]]
+on = [",", "A"]
+run = "sort alphabetical --reverse=yes"
+desc = "Сортировать по алфавиту в обратном порядке"
+
+[[mgr.prepend_keymap]]
+on = [",", "n"]
+run = "sort natural --reverse=no"
+desc = "Сортировать в естественном порядке"
+
+[[mgr.prepend_keymap]]
+on = [",", "N"]
+run = "sort natural --reverse=yes"
+desc = "Сортировать в естественном порядке в обратном порядке"
+
+[[mgr.prepend_keymap]]
+on = [",", "s"]
+run = ["sort size --reverse=no", "linemode size"]
+desc = "Сортировать по размеру: сначала маленькие"
+
+[[mgr.prepend_keymap]]
+on = [",", "S"]
+run = ["sort size --reverse=yes", "linemode size"]
+desc = "Сортировать по размеру: сначала большие"
+
+[[mgr.prepend_keymap]]
+on = [",", "r"]
+run = "sort random --reverse=no"
+desc = "Сортировать в случайном порядке"
+
+# Быстрый переход к каталогам
+[[mgr.prepend_keymap]]
+on = ["g", "h"]
+run = "cd ~"
+desc = "Перейти в домашний каталог"
+
+[[mgr.prepend_keymap]]
+on = ["g", "c"]
+run = "cd ~/.config"
+desc = "Перейти в каталог ~/.config"
+
+[[mgr.prepend_keymap]]
+on = ["g", "d"]
+run = "cd ~/Downloads"
+desc = "Перейти в каталог загрузок"
+
+[[mgr.prepend_keymap]]
+on = ["g", "t"]
+run = "plugin trash"
+desc = "Открыть корзину"
+
+[[mgr.prepend_keymap]]
+on = ["g", "<Space>"]
+run = "cd --interactive"
+desc = "Интерактивный переход к каталогу"
+
+[[mgr.prepend_keymap]]
+on = ["g", "f"]
+run = "follow"
+desc = "Перейти по символической ссылке"
+
+# Вкладки
+[[mgr.prepend_keymap]]
+on = ["t", "r"]
+run = "tab_rename --interactive"
+desc = "Переименовать текущую вкладку"
+
+[[mgr.prepend_keymap]]
+on = "["
+run = "tab_switch -1 --relative"
+desc = "Переключиться на предыдущую вкладку"
+
+[[mgr.prepend_keymap]]
+on = "]"
+run = "tab_switch 1 --relative"
+desc = "Переключиться на следующую вкладку"
+
+[[mgr.prepend_keymap]]
+on = "{"
+run = "tab_swap -1"
+desc = "Переместить вкладку влево"
+
+[[mgr.prepend_keymap]]
+on = "}"
+run = "tab_swap 1"
+desc = "Переместить вкладку вправо"
+
+# Задачи и справка
+[[mgr.prepend_keymap]]
+on = "w"
+run = "tasks:show"
+desc = "Открыть менеджер задач"
+
+[[mgr.prepend_keymap]]
+on = "<F1>"
+run = "help"
+desc = "Открыть справку Yazi"

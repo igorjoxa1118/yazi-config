@@ -1,0 +1,448 @@
+--- @sync entry
+
+local M = {
+    focus = "current",
+    selected_index = 1,
+    entries = {},
+}
+
+local Sidebar = {
+    _id = "workspace-sidebar",
+}
+
+local home = os.getenv("HOME") or ""
+local favorites_file = home .. "/.config/yazi/workspace-favorites.json"
+
+local places = {
+    { key = "h", name = "Домашняя папка", path = home },
+    { key = "w", name = "Рабочий стол", path = home .. "/Рабочий стол" },
+    { key = "d", name = "Загрузки", path = home .. "/Загрузки" },
+    { key = "D", name = "Документы", path = home .. "/Документы" },
+    { key = "i", name = "Изображения", path = home .. "/Изображения" },
+    { key = "v", name = "Видео", path = home .. "/Видео" },
+    { key = "m", name = "Музыка", path = home .. "/Музыка" },
+    { key = "p", name = "Проекты", path = home .. "/Проекты" },
+}
+
+M.places = places
+
+local favorites = {}
+
+local function notify(title, content, level)
+    ya.notify({
+        title = title,
+        content = content,
+        timeout = 3,
+        level = level or "info",
+    })
+end
+
+local function load_favorites()
+    local file = io.open(favorites_file, "r")
+
+    if not file then
+        favorites = {}
+        return
+    end
+
+    local content = file:read("*a")
+    file:close()
+
+    if not content or content == "" then
+        favorites = {}
+        return
+    end
+
+    local ok, decoded = pcall(ya.json_decode, content)
+
+    if ok and type(decoded) == "table" then
+        favorites = decoded
+    else
+        favorites = {}
+        notify("Workspace", "Не удалось прочитать список избранного", "warn")
+    end
+end
+
+local function save_favorites()
+    local ok, encoded = pcall(ya.json_encode, favorites)
+
+    if not ok then
+        notify("Workspace", "Не удалось сформировать JSON", "error")
+        return false
+    end
+
+    local file, err = io.open(favorites_file, "w")
+
+    if not file then
+        notify("Workspace", "Не удалось сохранить избранное: " .. tostring(err), "error")
+        return false
+    end
+
+    file:write(encoded)
+    file:close()
+    return true
+end
+
+local function folder_name(path)
+    return path:match("([^/]+)/?$") or path
+end
+
+local function add_favorite(path)
+    for _, favorite in ipairs(favorites) do
+        if favorite.path == path then
+            notify("Workspace", "Эта папка уже в избранном")
+            return
+        end
+    end
+
+    table.insert(favorites, {
+        name = folder_name(path),
+        path = path,
+    })
+
+    if save_favorites() then
+        notify("Workspace", "Добавлено в избранное: " .. folder_name(path))
+        ui.render()
+    end
+end
+
+local remove_favorite_sync = ya.sync(function(_, path)
+    for index, favorite in ipairs(favorites) do
+        if favorite.path == path then
+            table.remove(favorites, index)
+
+            if not save_favorites() then
+                table.insert(favorites, index, favorite)
+                return
+            end
+
+            M.selected_index = math.min(
+                M.selected_index,
+                #places + #favorites + 1
+            )
+
+            notify("Workspace", "Удалено из избранного: " .. favorite.name)
+            ui.render()
+            return
+        end
+    end
+end)
+
+local function add_current_folder()
+    local path = tostring(cx.active.current.cwd)
+    local hovered = cx.active.current.hovered
+
+    if hovered and hovered.cha and hovered.cha.is_dir then
+        path = tostring(hovered.url)
+    end
+
+    add_favorite(path)
+end
+
+local function activate_entry(index)
+    local entry = M.entries[index]
+    if not entry then return end
+
+    if entry.kind == "place" or entry.kind == "favorite" then
+        ya.emit("cd", { Url(entry.value.path) })
+    elseif entry.kind == "add" then
+        add_current_folder()
+    end
+end
+
+function Sidebar:new(area)
+    return setmetatable({
+        _area = area,
+        _entry_rows = {},
+    }, { __index = self })
+end
+
+function Sidebar:reflow()
+    return { self }
+end
+
+function Sidebar:redraw()
+    local cwd = tostring(cx.active.current.cwd)
+    local lines = {}
+
+    local C = {
+        blue = "#89b4fa",
+        lavender = "#b4befe",
+        green = "#a6e3a1",
+        yellow = "#f9e2af",
+        text = "#cdd6f4",
+        muted = "#6c7086",
+        surface = "#313244",
+        teal = "#94e2d5",
+        peach = "#fab387",
+        pink = "#f5c2e7",
+        mauve = "#cba6f7",
+        sapphire = "#74c7ec",
+    }
+
+    local place_icons = {
+        h = { "", C.blue },
+        w = { "", C.sapphire },
+        d = { "", C.green },
+        D = { "", C.yellow },
+        i = { "", C.pink },
+        v = { "", C.peach },
+        m = { "", C.mauve },
+        p = { "", C.teal },
+    }
+
+    local function header(text, color)
+        lines[#lines + 1] = ui.Line(
+            ui.Span("  " .. text):fg(color):bold()
+        )
+    end
+
+    local function separator()
+        lines[#lines + 1] = ui.Line(
+            ui.Span("  ─────────────"):fg(C.muted)
+        )
+    end
+
+    header("WORKSPACE", C.lavender)
+    separator()
+    lines[#lines + 1] = ui.Line("")
+    header("PLACES", C.blue)
+
+    self._entry_rows = {}
+    M.entries = {}
+
+    local function add_entry(kind, value, name, path, icon, icon_color)
+        local index = #M.entries + 1
+        local row = #lines + 1
+
+        M.entries[index] = {
+            kind = kind,
+            value = value,
+        }
+
+        self._entry_rows[row] = index
+
+        local active = path and cwd == path
+        local selected = M.focus == "workspace"
+            and M.selected_index == index
+
+        local prefix = selected and "  > " or active and "  * " or "    "
+
+        local bg = selected and C.surface or "reset"
+        local prefix_color = selected and C.blue
+            or active and C.green
+            or C.muted
+
+        local name_color = selected and C.blue
+            or active and C.green
+            or C.text
+
+        local line = ui.Line({
+            ui.Span(prefix):fg(prefix_color):bg(bg):bold(),
+            ui.Span(icon .. " "):fg(icon_color):bg(bg):bold(),
+            ui.Span(name):fg(name_color):bg(bg),
+        })
+
+        lines[#lines + 1] = line
+    end
+
+    for _, place in ipairs(places) do
+        local icon = place_icons[place.key] or { "", C.text }
+
+        add_entry(
+            "place",
+            place,
+            place.name,
+            place.path,
+            icon[1],
+            icon[2]
+        )
+    end
+
+    lines[#lines + 1] = ui.Line("")
+    separator()
+    header("FAVORITES", C.yellow)
+
+    for _, favorite in ipairs(favorites) do
+        add_entry(
+            "favorite",
+            favorite,
+            favorite.name,
+            favorite.path,
+            "",
+            C.yellow
+        )
+    end
+
+    lines[#lines + 1] = ui.Line("")
+
+    add_entry(
+        "add",
+        nil,
+        "Add current folder",
+        nil,
+        "",
+        C.green
+    )
+
+    return {
+        ui.List(lines):area(self._area),
+    }
+end
+
+function Sidebar:click(event, up)
+    if up or not event.is_left then
+        return
+    end
+
+    local row = event.y - self._area.y + 1
+    local index = self._entry_rows[row]
+
+    if index then
+        M.focus = "workspace"
+        M.selected_index = index
+        activate_entry(index)
+        ui.render()
+    end
+end
+
+-- Keyboard handler:
+-- Workspace: navigate through Sidebar.
+-- Current: preserve normal Yazi navigation.
+
+function M.entry(_, job)
+    job = type(job) == "string" and { args = { job } } or job
+
+    local action = job and job.args and job.args[1]
+
+    if action == "up" or action == "down" then
+        if M.focus == "workspace" then
+            local count = #M.entries
+
+            if count > 0 then
+                local step = action == "up" and -1 or 1
+
+                M.selected_index =
+                    ((M.selected_index - 1 + step) % count) + 1
+            end
+
+            ui.render()
+        else
+            ya.emit("arrow", { action == "up" and -1 or 1 })
+        end
+
+    elseif action == "enter" then
+        if M.focus == "workspace" then
+            activate_entry(M.selected_index)
+            ui.render()
+        else
+            local hovered = cx.active.current.hovered
+
+            ya.emit(
+                hovered and hovered.cha.is_dir and "enter" or "open",
+                { hovered = true }
+            )
+        end
+
+    elseif action == "remove" then
+        if M.focus ~= "workspace" then
+            notify("Workspace", "Сначала переключи фокус на Workspace")
+            return
+        end
+
+        local entry = M.entries[M.selected_index]
+
+        if not entry or entry.kind ~= "favorite" then
+            notify("Workspace", "Выбери папку в FAVORITES")
+            return
+        end
+
+        local path = entry.value.path
+        local name = entry.value.name
+
+        ya.async(function()
+            local answer = ya.confirm {
+                pos = { "center", w = 52, h = 10 },
+                title = "Удалить из избранного?",
+                body = "Убрать «" .. name
+                    .. "» из FAVORITES?\n"
+                    .. "Папка на диске останется без изменений.",
+            }
+
+            if answer then
+                remove_favorite_sync(path)
+            end
+        end)
+    end
+end
+
+function M:setup()
+    if self._loaded then
+        return
+    end
+
+    self._loaded = true
+
+    load_favorites()
+
+    -- Bifold сообщает Workspace о нажатии Tab,
+    -- когда режим двух панелей выключен.
+    ps.sub("workspace-yazi-tab", function()
+        M.focus = M.focus == "workspace" and "current" or "workspace"
+        ui.render()
+    end)
+
+    local original_layout = Tab.layout
+    local original_build = Tab.build
+
+    Tab.layout = function(tab)
+        local area = tab._area
+        local sidebar_width = 0
+
+        if area.w >= 72 then
+            sidebar_width = 24
+        elseif area.w >= 52 then
+            sidebar_width = 18
+        end
+
+        tab._workspace_sidebar_area = nil
+
+        if sidebar_width > 0 then
+            tab._workspace_sidebar_area = area {
+                w = sidebar_width,
+            }
+        end
+
+        local content_area = area {
+            x = area.x + sidebar_width,
+            w = area.w - sidebar_width,
+        }
+
+        local ratio = rt.mgr.ratio
+        local all = ratio[1] + ratio[2] + ratio[3]
+
+        tab._chunks = ui.Layout()
+            :direction(ui.Layout.HORIZONTAL)
+            :constraints({
+                ui.Constraint.Ratio(0, all),
+                ui.Constraint.Ratio(ratio[1] + ratio[2], all),
+                ui.Constraint.Ratio(ratio[3], all),
+            })
+            :split(content_area)
+
+        tab._area = area
+    end
+
+    Tab.build = function(tab)
+        original_build(tab)
+
+        if tab._workspace_sidebar_area then
+            table.insert(
+                tab._children,
+                Sidebar:new(tab._workspace_sidebar_area)
+            )
+        end
+    end
+end
+
+return M
